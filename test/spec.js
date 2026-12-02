@@ -62,6 +62,14 @@ describe('spec', () => {
     assert.equal(spec, expected);
   });
 
+  it('allows node package details to be fully customised', () => {
+    const pkg = require('./fixtures/my-cool-api-with-custom-node-dependency');
+    const expected = loadFixture('my-cool-api-with-custom-node-dependency.spec');
+    const spec = createSpecFile(pkg);
+
+    assert.equal(spec, expected);
+  });
+
   it('adds all of the required packages from the spec.requires property in package.json', () => {
     const pkg = require('./fixtures/my-cool-api-with-requires');
     const expected = loadFixture('my-cool-api-with-requires.spec');
