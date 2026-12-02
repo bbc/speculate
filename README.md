@@ -205,6 +205,32 @@ nodejs.x86_64                             1:6.3.0-1nodesource.el7.centos        
 nodejs.x86_64                             2:6.11.0-1nodesource.el7.centos       nodesource # <- Latest but epoch of '2'
 ```
 
+Alternatively, the `nodeVersion` property can be used to customise the names of the Node.js dependencies and the commands they provide. This is useful for distributions like RHEL 10, where multiple Node.js packages are versioned by name in the same repository.
+
+Example for Node 26 on RHEL 10:
+```json
+{
+  "spec": {
+    "nodeVersion": {
+      "package": "nodejs26",
+      "npmPackage": "nodejs26-npm",
+      "npmCommand": "npm-26"
+    }
+  }
+}
+```
+
+This does not customise the `node` command called at runtime on service startup. To do that, also override `ExecStart` in `serviceOptions`:
+```json
+{
+  "spec": {
+    "serviceOptions": {
+      "ExecStart": "/usr/bin/node-26 --run start"
+    }
+  }
+}
+```
+
 ### Directory Structure
 
 Speculate creates the following directories for your application:
