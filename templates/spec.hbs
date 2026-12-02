@@ -13,11 +13,11 @@ Group: Installation Script
 License: {{license}}
 Source: %{name}.tar.gz
 BuildRoot: %{buildroot}
-Requires: {{#if nodeVersion.package}}{{{nodeVersion.package}}}{{else}}nodejs{{#if nodeVersion}} {{{nodeVersion}}}{{/if}}{{/if}}
+Requires: {{#if nodeVersion.package}}{{{nodeVersion.package}}}{{else}}nodejs{{#if nodeVersion.length}} {{{nodeVersion}}}{{/if}}{{/if}}
 {{#requires}}
 Requires: {{{.}}}
 {{/requires}}
-BuildRequires: {{#if nodeVersion.package}}{{{nodeVersion.package}}}{{else}}nodejs{{#if nodeVersion}} {{{nodeVersion}}}{{/if}}{{/if}}
+BuildRequires: {{#if nodeVersion.package}}{{{nodeVersion.package}}}{{else}}nodejs{{#if nodeVersion.length}} {{{nodeVersion}}}{{/if}}{{/if}}
 {{#buildRequires}}
 BuildRequires: {{{.}}}
 {{/buildRequires}}
