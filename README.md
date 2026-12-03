@@ -225,7 +225,7 @@ This does not customise the `node` command called at runtime on service startup.
 {
   "spec": {
     "serviceOptions": {
-      "ExecStart": "/usr/bin/node-26 --run start"
+      "ExecStart": "/usr/bin/node-26 entrypoint.js"
     }
   }
 }
