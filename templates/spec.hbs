@@ -13,11 +13,11 @@ Group: Installation Script
 License: {{license}}
 Source: %{name}.tar.gz
 BuildRoot: %{buildroot}
-Requires: nodejs{{#if nodeVersion}} {{{nodeVersion}}}{{/if}}
+Requires: {{#if nodeVersion.package}}{{{nodeVersion.package}}}{{else}}nodejs{{#if nodeVersion.length}} {{{nodeVersion}}}{{/if}}{{/if}}
 {{#requires}}
 Requires: {{{.}}}
 {{/requires}}
-BuildRequires: nodejs{{#if nodeVersion}} {{{nodeVersion}}}{{/if}}
+BuildRequires: {{#if nodeVersion.package}}{{{nodeVersion.package}}}{{else}}nodejs{{#if nodeVersion.length}} {{{nodeVersion}}}{{/if}}{{/if}}
 {{#buildRequires}}
 BuildRequires: {{{.}}}
 {{/buildRequires}}
@@ -31,10 +31,10 @@ AutoReqProv: no
 
 %build
 {{#prune}}
-NODE_ENV=production npm prune
+NODE_ENV=production {{#if nodeVersion.npmCommand}}{{{nodeVersion.npmCommand}}}{{else}}npm{{/if}} prune
 {{/prune}}
 {{#rebuild}}
-npm rebuild
+{{#if nodeVersion.npmCommand}}{{{nodeVersion.npmCommand}}}{{else}}npm{{/if}} rebuild
 {{/rebuild}}
 
 %pre
